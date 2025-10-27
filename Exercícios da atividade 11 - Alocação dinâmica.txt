@@ -1,0 +1,436 @@
+Exercícios da atividade 11 - páginas 88 e 89
+
+Letra A
+1) Versão com as instruções "malloc" e "free"
+
+#include <iostream>
+#include <cstdlib>
+using namespace std;
+
+void preencher_vetor (int v[], int numeros){
+    int i = 0;
+    
+    for (i = 0; i < numeros; i++){
+        v[i] = i;
+    }
+}
+
+void mostrar_vetor (int v[], int numeros){
+    int i = 0;
+    
+    for (i = 0; i < numeros; i++){
+        cout << v[i] << " ";
+    }
+}
+
+int main(){
+    int *v = NULL, numeros = 0;
+    
+    cin >> numeros;
+    v = (int*) malloc (numeros * sizeof(int)); 
+    
+    if (!v){
+        cout << "Erro de alocação" << endl;
+    }
+    
+    preencher_vetor (v, numeros);
+    mostrar_vetor (v, numeros);
+    
+    free (v);
+    v = NULL;
+
+    return 0;
+}
+
+
+2) Versão com as instruções "new" e "delete"
+
+#include <iostream>
+using namespace std;
+
+void preencher_vetor (int v[], int tamanho){
+    int i = 0;
+    
+    for (i = 0; i < tamanho; i++){
+        v[i] = i;    
+    }    
+}
+
+void mostrar_vetor (int v[], int tamanho){
+    int i = 0;
+    
+    for (i = 0; i < tamanho; i++){
+        cout << v[i] << " ";    
+    } 
+}
+
+int main(){
+    int *vetor = NULL, n = 0;
+    
+    cin >> n; 
+    
+    if(!(vetor = new (nothrow) int [n])){
+        cout << "Erro" << endl;
+        return -1;
+    };
+    
+    preencher_vetor (vetor, n);
+    mostrar_vetor (vetor, n);
+
+    delete [] vetor;
+    vetor = NULL;
+    return 0;
+}
+
+O processamento "v = (int*) malloc (numeros * sizeof(int))" retorna também um valor lógico, ou seja, se a alocação foi feita corretamente. Caso a alocação não seja bem sucedida, é possível impedir seu uso em uma estrutura condicional. Isso deve ser feito para evitar o uso de um vetor com memória mal alocada, pois o compilador não indica erro se a alocação for defeituosa, mas é bem provável que novos erros ocorram com o uso dessa estrutura defeituosa.
+
+
+Letra B
+
+1) Versão com as instruções "malloc" e "free"
+#include <iostream>
+#include <cstdlib>
+using namespace std;
+
+void preencher_vetor (int *v, int numeros){
+    int i = 0;
+    
+    for (i = 0; i < numeros; i++){
+        *v = i;
+        v++;
+    }
+}
+
+void mostrar_vetor (int *v, int numeros){
+    int i = 0;
+    
+    for (i = 0; i < numeros; i++){
+        cout << *v << " ";
+        v++;
+    }
+}
+
+int main(){
+    int *v = NULL, numeros = 0;
+    
+    cin >> numeros;
+    v = (int*) malloc (numeros * sizeof(int)); 
+    
+    if (!v){
+        cout << "Erro de alocação" << endl;
+    }
+    
+    preencher_vetor (v, numeros);
+    mostrar_vetor (v, numeros);
+    
+    free (v);
+    v = NULL;
+
+    return 0;
+}
+
+
+2) Versão com as instruções "new" e "delete"
+#include <iostream>
+using namespace std;
+
+void preencher_vetor (int *v, int tamanho){
+    int i = 0;
+    
+    for (i = 0; i < tamanho; i++){
+        *v = i;
+        v++;
+    }    
+}
+
+void mostrar_vetor (int *v, int tamanho){
+    int i = 0;
+    
+    for (i = 0; i < tamanho; i++){
+        cout << *v << " ";
+        v++;
+    } 
+}
+
+int main(){
+    int *vetor = NULL, n = 0;
+    
+    cin >> n; 
+    
+    if(!(vetor = new (nothrow) int [n])){
+        cout << "Erro" << endl;
+        return -1;
+    };
+    
+    preencher_vetor (vetor, n);
+    mostrar_vetor (vetor, n);
+
+    delete [] vetor;
+    vetor = NULL;
+    return 0;
+}
+
+
+Letra C
+1) Versão com as instruções "malloc" e "free"
+
+#include <iostream>
+#include <cstdlib>
+#include <iomanip>
+using namespace std;
+
+void inserir_notas (float v[], int alunos){
+    int i = 0;
+    
+    cout << "Colocar as notas: " << endl;
+    for (i = 0; i < alunos; i++){
+        cin >> v [i];
+    }
+}
+
+void mostrar_media (float v[], int alunos){
+    int i = 0;
+    float soma = 0;
+    
+    for (i = 0; i < alunos; i++){
+        soma += v [i];
+    }
+    
+    cout << "Média dos alunos: " << fixed << setprecision (2) << soma / alunos << endl;
+}
+
+int main(){
+    int alunos = 0;
+    float *v = NULL;
+    
+    cin >> alunos;
+    v = (float*) malloc (alunos * sizeof(int)); 
+    
+    if (!v){
+        cout << "Erro de alocação" << endl;
+    }
+    
+    inserir_notas (v, alunos);
+    mostrar_media (v, alunos);
+    
+    free (v);
+    v = NULL;
+
+    return 0;
+}
+
+
+2) Versão com as instruções "new" e "delete"
+
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+void inserir_notas (float v[], int alunos){
+    int i = 0;
+    
+    cout << "Colocar as notas: " << endl;
+    for (i = 0; i < alunos; i++){
+        cin >> v[i];
+    }
+}
+
+void mostrar_media (float v[], int alunos){
+    int i = 0;
+    float soma = 0;
+    
+    for (i = 0; i < alunos; i++){
+        soma += v[i];
+    }
+    
+    cout << "Média dos alunos: " << fixed << setprecision (2) << soma / alunos << endl;
+}
+
+int main(){
+    int alunos = 0;
+    float *v = NULL;
+    
+    cin >> alunos;
+
+    if (!(v = new (nothrow) float [alunos])){
+        cout << "Erro de alocação" << endl;
+    }
+    
+    inserir_notas (v, alunos);
+    mostrar_media (v, alunos);
+    
+    delete [] v;
+    v = NULL;
+
+    return 0;
+}
+
+
+Letra D
+1) Versão com as instruções "malloc" e "free"
+
+#include <iostream>
+#include <cstdlib>
+#include <iomanip>
+using namespace std;
+
+void inserir_notas (float *v, int alunos){
+    int i = 0;
+    
+    cout << "Colocar as notas: " << endl;
+    for (i = 0; i < alunos; i++){
+        cin >> *v;
+        v++;
+    }
+}
+
+void mostrar_media (float *v, int alunos){
+    int i = 0;
+    float soma = 0;
+    
+    for (i = 0; i < alunos; i++){
+        soma += *v;
+        v++;
+    }
+    
+    cout << "Média dos alunos: " << fixed << setprecision (2) << soma / alunos << endl;
+}
+
+int main(){
+    int alunos = 0;
+    float *v = NULL;
+    
+    cin >> alunos;
+    v = (float*) malloc (alunos * sizeof(int)); 
+    
+    if (!v){
+        cout << "Erro de alocação" << endl;
+    }
+    
+    inserir_notas (v, alunos);
+    mostrar_media (v, alunos);
+    
+    free (v);
+    v = NULL;
+
+    return 0;
+}
+
+
+2) Versão com as instruções "new" e "delete"
+
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+void inserir_notas (float *v, int alunos){
+    int i = 0;
+    
+    cout << "Colocar as notas: " << endl;
+    for (i = 0; i < alunos; i++){
+        cin >> *v;
+        v++;
+    }
+}
+
+void mostrar_media (float *v, int alunos){
+    int i = 0;
+    float soma = 0;
+    
+    for (i = 0; i < alunos; i++){
+        soma += *v;
+        v++;
+    }
+    
+    cout << "Média dos alunos: " << fixed << setprecision (2) << soma / alunos << endl;
+}
+
+int main(){
+    int alunos = 0;
+    float *v = NULL;
+    
+    cin >> alunos;
+
+    if (!(v = new (nothrow) float [alunos])){
+        cout << "Erro de alocação" << endl;
+    }
+    
+    inserir_notas (v, alunos);
+    mostrar_media (v, alunos);
+    
+    delete [] v;
+    v = NULL;
+
+    return 0;
+}
+
+
+Letra E
+
+#include <iostream>
+#include <iomanip> 
+#include <new>   
+using namespace std;
+
+struct Aluno {
+    string nome;
+    int serie = 0;
+    double nota = 0;
+};
+
+void inserirDados(Aluno *turma, int quantidade);
+void imprimirMedia(Aluno *turma, int quantidade);
+
+int main() {
+    int n_alunos = 0;
+    
+    cout << "Total de alunos: ";
+    cin >> n_alunos;
+
+    Aluno *turma = new (nothrow) Aluno[n_alunos];
+
+    if (turma == nullptr) {
+        cout << "Erro de Alocação de Memória!" << endl;
+        return 1; 
+    }
+    
+    inserirDados(turma, n_alunos);
+
+    imprimirMedia(turma, n_alunos);
+
+    delete[] turma;
+    turma = nullptr; 
+    
+    return 0;
+}
+
+void inserirDados(Aluno *turma, int quantidade) {
+    cin.ignore();
+
+    for (int i = 0; i < quantidade; ++i) {
+        cout << "Aluno " << (i + 1) << ":" << endl;
+        
+        cout << "  Nome: ";
+        getline(cin, turma[i].nome);
+
+        cout << "  Série (número inteiro): ";
+        cin >> turma[i].serie;
+
+        cout << "  Nota (número real): ";
+        cin >> turma[i].nota;
+
+        cin.ignore(); 
+    }
+}
+
+void imprimirMedia(Aluno *turma, int quantidade) {
+    double total = 0.0;
+    
+    for (int i = 0; i < quantidade; ++i) {
+        total += turma[i].nota;
+    }
+    
+    double media = (quantidade > 0) ? (total / quantidade) : 0.0;
+    
+    cout << "Média aritmética da turma: " << media << endl;
+}
